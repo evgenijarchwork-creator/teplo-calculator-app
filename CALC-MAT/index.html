@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Теплотехнічний калькулятор</title>
+    <meta name="description" content="Професійний розрахунок товщини утеплювача для зовнішніх стін">
+    
+    <!-- Цвета для мобильных браузеров -->
+    <meta name="theme-color" content="#3a5f56">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Утеплювач">
+    
+    <style>
+        /* Базовые переменные */
+        :root {
+            --bg: #ffffff;
+            --text: #1e1e1e;
+            --text-light: #5e5e5e;
+            --accent: #3a5f56;
+            --accent-light: #eaf4f0;
+            --border: #e0e0e0;
+            --card-bg: #f9f9f9;
+            --section-title: #4a4a4a;
+            --safe-area: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.4;
+            font-weight: 400;
+            font-size: 15px;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        /* Контейнер */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Шапка приложения */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(58, 95, 86, 0.2);
+        }
+
+        .app-icon img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .app-title {
+            flex: 1;
+        }
+
+        .app-title h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .app-title p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Переключатель языков */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            padding: 10px 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Карточки */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Формы */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text);
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: white;
+            font-size: 15px;
+            font-family: inherit;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2216%22%20height%22%3E%3Cpath%20fill%3D%22%233a5f56%22%20d%3D%22M7%2011L3%207h8l-4%204z%22%2F%3E%3C%2Fsvg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        /* Примечание */
+        .note-small {
+            font-size: 12px;
+            color: var(--accent);
+            margin-top: 4px;
+            padding-left: 4px;
+        }
+
+        /* Результат */
+        .result-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin: 16px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .result-label {
+            font-size: 15px;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .result-value {
+            font-size: 56px;
+            font-weight: 300;
+            color: var(--accent);
+            line-height: 1.1;
+            margin-bottom: 16px;
+        }
+
+        .result-value small {
+            font-size: 20px;
+            color: var(--text-light);
+            font-weight: 400;
+        }
+
+        .result-details {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .result-details > div {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .result-details > div:last-child {
+            border-bottom: none;
+        }
+
+        /* Рекомендации */
+        .recommendation {
+            background: var(--accent-light);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+        }
+
+        .recommendation h4 {
+            color: var(--accent);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .pie-layer {
+            display: flex;
+            margin: 8px 0;
+            padding: 8px 0;
+            border-bottom: 1px dashed rgba(58, 95, 86, 0.2);
+            font-size: 14px;
+        }
+
+        .pie-layer:last-child {
+            border-bottom: none;
+        }
+
+        .layer-name {
+            font-weight: 500;
+            width: 130px;
+            color: var(--accent);
+        }
+
+        .layer-desc {
+            flex: 1;
+            color: var(--text);
+        }
+
+        /* Предупреждение */
+        .warning-note {
+            background: #fff3cd;
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .warning-note h4 {
+            color: #856404;
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .warning-note p {
+            color: #856404;
+            margin: 6px 0;
+        }
+
+        /* Информация о материалах */
+        .material-info {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin: 16px 0;
+            font-size: 14px;
+        }
+
+        .material-info h4 {
+            color: var(--accent);
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        /* Футер */
+        .footer {
+            margin-top: 24px;
+            padding: 16px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .legal-links a {
+            color: var(--text-light);
+            text-decoration: underline;
+            font-size: 11px;
+        }
+
+        /* Адаптация для очень маленьких экранов */
+        @media (max-width: 360px) {
+            .app-container { padding: 12px; }
+            .pie-layer { flex-direction: column; }
+            .layer-name { width: 100%; margin-bottom: 4px; }
+            .result-value { font-size: 48px; }
+        }
+
+        /* Для безопасной зоны iPhone */
+        @supports (padding: max(0px)) {
+            .app-container {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+                padding-bottom: max(16px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка приложения с иконкой -->
+        <div class="app-header">
+            <div class="app-icon">
+                <img src="logo-calc.png" alt="Логотип" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'white\'><path d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 4h-4v2h4v2h-4v2h4v2h-6V7h6v2zM7 7h4v10H7V7z\'/></svg>'">
+            </div>
+            <div class="app-title">
+                <h1 data-i18n="app.title">Теплотехнічний калькулятор</h1>
+                <p data-i18n="app.subtitle">Розрахунок утеплювача</p>
+            </div>
+        </div>
+
+        <!-- Переключатель языков -->
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="ua">UA</button>
+        </div>
+
+        <!-- Выбор страны -->
+        <div class="card">
+            <div class="card-title">
+                <span>🇺🇳</span> <span data-i18n="section.country">Країна</span>
+            </div>
+            <div class="country-selector" style="display: flex; gap: 8px;">
+                <button class="country-btn" style="flex:1; padding: 12px; border:1px solid var(--border); border-radius:12px; background:white;" onclick="setCountry('ua')">🇺🇦 <span data-i18n="country.ua">Україна</span></button>
+                <button class="country-btn" style="flex:1; padding: 12px; border:1px solid var(--border); border-radius:12px; background:white;" onclick="setCountry('ru')">🇷🇺 <span data-i18n="country.ru">Росія</span></button>
+                <button class="country-btn" style="flex:1; padding: 12px; border:1px solid var(--border); border-radius:12px; background:white;" onclick="setCountry('by')">🇧🇾 <span data-i18n="country.by">Білорусь</span></button>
+            </div>
+        </div>
+
+        <!-- Основные параметры -->
+        <div class="card">
+            <div class="card-title">
+                <span>🏙️</span> <span data-i18n="section.params">Параметри</span>
+            </div>
+
+            <!-- Город -->
+            <div class="form-group">
+                <label data-i18n="field.city">Місто</label>
+                <select id="citySelect" onchange="updateCityR()">
+                    <!-- Заполняется через JavaScript -->
+                </select>
+            </div>
+
+            <!-- Материал стены -->
+            <div class="form-group">
+                <label data-i18n="field.material">Матеріал стіни</label>
+                <select id="materialSelect" onchange="updateThicknessOptions(); updateMaterialInfo(); calculateThickness()">
+                    <!-- Варианты будут добавлены через JS -->
+                </select>
+            </div>
+
+            <!-- Толщина стены -->
+            <div class="form-group">
+                <label data-i18n="field.thickness">Товщина стіни</label>
+                <select id="wallThickness" onchange="calculateThickness()">
+                    <!-- Заполняется через JavaScript -->
+                </select>
+            </div>
+
+            <!-- Тип утеплителя -->
+            <div class="form-group">
+                <label data-i18n="field.insulation">Тип утеплювача</label>
+                <select id="insulationSelect" onchange="updateInsulationInfo(); calculateThickness()">
+                    <!-- Варианты будут добавлены через JS -->
+                </select>
+                <div class="note-small" id="insulationNote"></div>
+            </div>
+        </div>
+
+        <!-- Результат -->
+        <div class="result-card">
+            <div class="result-label" data-i18n="result.title">Необхідна товщина утеплювача</div>
+            <div class="result-value" id="result">0 <small data-i18n="result.mm">мм</small></div>
+            
+            <div class="result-details">
+                <div>
+                    <span data-i18n="result.rnorm">Rнорм:</span>
+                    <span id="rNorm">0</span>
+                </div>
+                <div>
+                    <span data-i18n="result.rwall">Rстіни:</span>
+                    <span id="rWall">0</span>
+                </div>
+                <div>
+                    <span data-i18n="result.rinsul">Rут:</span>
+                    <span id="rInsulation">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Рекомендации -->
+        <div class="recommendation" id="recommendation">
+            <h4 data-i18n="result.pie">📋 Пиріг стіни:</h4>
+            <div id="pieLayers"></div>
+        </div>
+
+        <!-- Информация о материалах -->
+        <div class="material-info" id="materialInfo">
+            <h4 data-i18n="result.materials">📊 Характеристики</h4>
+            <div id="materialCharacteristics"></div>
+        </div>
+
+        <!-- Предупреждение о кладке -->
+        <div class="warning-note" id="mortarNote">
+            <h4 data-i18n="warning.title">⚠️ Важливо</h4>
+            <p data-i18n="warning.text1">Для газоблоків та керамічних блоків використовуйте тонкошовний клей.</p>
+            <p data-i18n="warning.text2">Для цегли можна використовувати теплі суміші з перлітом.</p>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer">
+            <div>© <span data-i18n="footer.copyright">Євген Вашкевич</span></div>
+            <div class="legal-links">
+                <a href="terms.html" data-i18n="footer.terms">Умови</a>
+                <a href="privacy.html" data-i18n="footer.privacy">Конфіденційність</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== ДАННЫЕ ====================
+        
+        // Данные по городам (полная версия)
+        const citiesData = {
+            ua: {
+                "Київ": { r: 4.0, ru: "Киев", en: "Kyiv", de: "Kiew", ua: "Київ" },
+                "Вінниця": { r: 4.0, ru: "Винница", en: "Vinnytsia", de: "Winnyzja", ua: "Вінниця" },
+                "Дніпро": { r: 4.0, ru: "Днепр", en: "Dnipro", de: "Dnipro", ua: "Дніпро" },
+                "Житомир": { r: 4.0, ru: "Житомир", en: "Zhytomyr", de: "Schytomyr", ua: "Житомир" },
+                "Запоріжжя": { r: 3.5, ru: "Запорожье", en: "Zaporizhzhia", de: "Saporischschja", ua: "Запоріжжя" },
+                "Івано-Франківськ": { r: 4.0, ru: "Ивано-Франковск", en: "Ivano-Frankivsk", de: "Iwano-Frankiwsk", ua: "Івано-Франківськ" },
+                "Кропивницький": { r: 4.0, ru: "Кропивницкий", en: "Kropyvnytskyi", de: "Kropywnyzkyj", ua: "Кропивницький" },
+                "Луганськ": { r: 4.0, ru: "Луганск", en: "Luhansk", de: "Luhansk", ua: "Луганськ" },
+                "Луцьк": { r: 4.0, ru: "Луцк", en: "Lutsk", de: "Luzk", ua: "Луцьк" },
+                "Львів": { r: 4.0, ru: "Львов", en: "Lviv", de: "Lwiw", ua: "Львів" },
+                "Миколаїв": { r: 3.5, ru: "Николаев", en: "Mykolaiv", de: "Mykolajiw", ua: "Миколаїв" },
+                "Одеса": { r: 3.5, ru: "Одесса", en: "Odesa", de: "Odessa", ua: "Одеса" },
+                "Полтава": { r: 4.0, ru: "Полтава", en: "Poltava", de: "Poltawa", ua: "Полтава" },
+                "Рівне": { r: 4.0, ru: "Ровно", en: "Rivne", de: "Riwne", ua: "Рівне" },
+                "Суми": { r: 4.0, ru: "Сумы", en: "Sumy", de: "Sumy", ua: "Суми" },
+                "Тернопіль": { r: 4.0, ru: "Тернополь", en: "Ternopil", de: "Ternopil", ua: "Тернопіль" },
+                "Харків": { r: 4.0, ru: "Харьков", en: "Kharkiv", de: "Charkiw", ua: "Харків" },
+                "Херсон": { r: 3.5, ru: "Херсон", en: "Kherson", de: "Cherson", ua: "Херсон" },
+                "Хмельницький": { r: 4.0, ru: "Хмельницкий", en: "Khmelnytskyi", de: "Chmelnyzkyj", ua: "Хмельницький" },
+                "Черкаси": { r: 4.0, ru: "Черкассы", en: "Cherkasy", de: "Tscherkassy", ua: "Черкаси" },
+                "Чернівці": { r: 4.0, ru: "Черновцы", en: "Chernivtsi", de: "Czernowitz", ua: "Чернівці" },
+                "Чернігів": { r: 4.0, ru: "Чернигов", en: "Chernihiv", de: "Tschernihiw", ua: "Чернігів" }
+            },
+            ru: {
+                "Москва": { r: 3.00, ru: "Москва", en: "Moscow", de: "Moskau", ua: "Москва" },
+                "Санкт-Петербург": { r: 2.99, ru: "Санкт-Петербург", en: "Saint Petersburg", de: "Sankt Petersburg", ua: "Санкт-Петербург" },
+                "Новосибирск": { r: 3.57, ru: "Новосибирск", en: "Novosibirsk", de: "Nowosibirsk", ua: "Новосибірськ" },
+                "Екатеринбург": { r: 3.36, ru: "Екатеринбург", en: "Yekaterinburg", de: "Jekaterinburg", ua: "Єкатеринбург" },
+                "Казань": { r: 3.23, ru: "Казань", en: "Kazan", de: "Kasan", ua: "Казань" },
+                "Нижний Новгород": { r: 3.23, ru: "Нижний Новгород", en: "Nizhny Novgorod", de: "Nischni Nowgorod", ua: "Нижній Новгород" },
+                "Челябинск": { r: 3.38, ru: "Челябинск", en: "Chelyabinsk", de: "Tscheljabinsk", ua: "Челябінськ" },
+                "Красноярск": { r: 3.56, ru: "Красноярск", en: "Krasnoyarsk", de: "Krasnojarsk", ua: "Красноярськ" },
+                "Самара": { r: 3.23, ru: "Самара", en: "Samara", de: "Samara", ua: "Самара" },
+                "Уфа": { r: 3.31, ru: "Уфа", en: "Ufa", de: "Ufa", ua: "Уфа" },
+                "Ростов-на-Дону": { r: 2.63, ru: "Ростов-на-Дону", en: "Rostov-on-Don", de: "Rostow am Don", ua: "Ростов-на-Дону" },
+                "Омск": { r: 3.53, ru: "Омск", en: "Omsk", de: "Omsk", ua: "Омськ" },
+                "Краснодар": { r: 2.35, ru: "Краснодар", en: "Krasnodar", de: "Krasnodar", ua: "Краснодар" },
+                "Воронеж": { r: 2.97, ru: "Воронеж", en: "Voronezh", de: "Woronesch", ua: "Воронеж" },
+                "Пермь": { r: 3.44, ru: "Пермь", en: "Perm", de: "Perm", ua: "Перм" },
+                "Волгоград": { r: 2.85, ru: "Волгоград", en: "Volgograd", de: "Wolgograd", ua: "Волгоград" },
+                "Саратов": { r: 3.07, ru: "Саратов", en: "Saratov", de: "Saratow", ua: "Саратов" },
+                "Тюмень": { r: 3.48, ru: "Тюмень", en: "Tyumen", de: "Tjumen", ua: "Тюмень" },
+                "Тольятти": { r: 3.19, ru: "Тольятти", en: "Tolyatti", de: "Toljatti", ua: "Тольятті" },
+                "Махачкала": { r: 2.29, ru: "Махачкала", en: "Makhachkala", de: "Machatschkala", ua: "Махачкала" },
+                "Хабаровск": { r: 3.55, ru: "Хабаровск", en: "Khabarovsk", de: "Chabarowsk", ua: "Хабаровськ" },
+                "Владивосток": { r: 3.03, ru: "Владивосток", en: "Vladivostok", de: "Wladiwostok", ua: "Владивосток" },
+                "Оренбург": { r: 3.33, ru: "Оренбург", en: "Orenburg", de: "Orenburg", ua: "Оренбург" },
+                "Ярославль": { r: 3.25, ru: "Ярославль", en: "Yaroslavl", de: "Jaroslawl", ua: "Ярославль" },
+                "Ижевск": { r: 3.34, ru: "Ижевск", en: "Izhevsk", de: "Ischewsk", ua: "Іжевськ" },
+                "Кемерово": { r: 3.60, ru: "Кемерово", en: "Kemerovo", de: "Kemerowo", ua: "Кемерово" },
+                "Рязань": { r: 3.11, ru: "Рязань", en: "Ryazan", de: "Rjasan", ua: "Рязань" },
+                "Набережные Челны": { r: 3.29, ru: "Набережные Челны", en: "Naberezhnye Chelny", de: "Nabereschnyje Tschelny", ua: "Набережні Челни" },
+                "Астрахань": { r: 2.60, ru: "Астрахань", en: "Astrakhan", de: "Astrachan", ua: "Астрахань" },
+                "Пенза": { r: 3.16, ru: "Пенза", en: "Penza", de: "Pensa", ua: "Пенза" }
+            },
+            by: {
+                "Мінск": { r: 3.2, ru: "Минск", en: "Minsk", de: "Minsk", ua: "Мінськ" },
+                "Брэст": { r: 3.2, ru: "Брест", en: "Brest", de: "Brest", ua: "Брест" },
+                "Гомель": { r: 3.2, ru: "Гомель", en: "Gomel", de: "Homel", ua: "Гомель" },
+                "Гродна": { r: 3.2, ru: "Гродно", en: "Grodno", de: "Hrodna", ua: "Гродно" },
+                "Віцебск": { r: 3.2, ru: "Витебск", en: "Vitebsk", de: "Witebsk", ua: "Вітебськ" },
+                "Магілёў": { r: 3.2, ru: "Могилёв", en: "Mogilev", de: "Mahiljou", ua: "Могильов" }
+            }
+        };
+
+        // Материалы стен (полная версия)
+        const materials = [
+            { value: 0.81, display: { ru: "Кирпич керамический", ua: "Цегла керамічна", en: "Ceramic brick", de: "Keramikziegel" } },
+            { value: 0.87, display: { ru: "Кирпич силикатный", ua: "Цегла силікатна", en: "Sand-lime brick", de: "Kalksandstein" } },
+            { value: 0.20, display: { ru: "Керамический блок", ua: "Керамічний блок", en: "Ceramic block", de: "Keramikblock" } },
+            { value: 0.08, display: { ru: "Газобетон D300", ua: "Газобетон D300", en: "Aerated D300", de: "Porenbeton D300" } },
+            { value: 0.10, display: { ru: "Газобетон D400", ua: "Газобетон D400", en: "Aerated D400", de: "Porenbeton D400" } },
+            { value: 0.12, display: { ru: "Газобетон D500", ua: "Газобетон D500", en: "Aerated D500", de: "Porenbeton D500" } },
+            { value: 0.14, display: { ru: "Пеноблок D600", ua: "Піноблок D600", en: "Foam block D600", de: "Schaumbeton D600" } },
+            { value: 0.10, display: { ru: "Арболит", ua: "Арболіт", en: "Arbolite", de: "Arbolit" } },
+            { value: 0.30, display: { ru: "Опилкобетон", ua: "Тирсобетон", en: "Sawdust concrete", de: "Sägemehlbeton" } },
+            { value: 1.69, display: { ru: "Железобетон", ua: "Залізобетон", en: "Reinforced concrete", de: "Stahlbeton" } },
+            { value: 0.14, display: { ru: "Брус деревянный", ua: "Брус дерев'яний", en: "Timber", de: "Bauholz" } }
+        ];
+
+        // Утеплители (полная версия)
+        const insulations = [
+            { value: 0.04, display: { ru: "Пенополистирол (ППС)", ua: "Пінополістирол (ППС)", en: "Expanded polystyrene (EPS)", de: "Expandiertes Polystyrol (EPS)" } },
+            { value: 0.03, display: { ru: "Экструдированный ППС (XPS)", ua: "Екструдований ППС (XPS)", en: "Extruded polystyrene (XPS)", de: "Extrudiertes Polystyrol (XPS)" } },
+            { value: 0.035, display: { ru: "Минвата (вентилируемый фасад)", ua: "Мінвата (вентильований фасад)", en: "Mineral wool (ventilated)", de: "Mineralwolle (hinterlüftet)" } },
+            { value: 0.04, display: { ru: "Минвата (мокрый фасад)", ua: "Мінвата (мокрий фасад)", en: "Mineral wool (wet facade)", de: "Mineralwolle (WDVS)" } },
+            { value: 0.06, display: { ru: "Газоблок D100", ua: "Газоблок D100", en: "Aerated block D100", de: "Porenbetonblock D100" } },
+            { value: 0.08, display: { ru: "Газоблок D200", ua: "Газоблок D200", en: "Aerated block D200", de: "Porenbetonblock D200" } }
+        ];
+
+        // Толщины стен для разных материалов
+        function getThicknessOptions(materialValue) {
+            // По умолчанию
+            let thicknesses = [100, 150, 200, 250, 300, 350, 380, 400, 450, 500];
+            
+            if (materialValue === 0.81 || materialValue === 0.87) { // Кирпич
+                thicknesses = [250, 380, 510, 640, 770, 1000];
+            } else if (materialValue === 0.20) { // Керамоблок
+                thicknesses = [250, 300, 380, 440, 510];
+            } else if (materialValue === 0.08 || materialValue === 0.10 || materialValue === 0.12) { // Газобетон
+                thicknesses = [200, 250, 300, 375, 400, 500];
+            } else if (materialValue === 0.14) { // Пеноблок, брус
+                thicknesses = [200, 250, 300, 400];
+            } else if (materialValue === 0.10 && materials.find(m => m.value === 0.10 && m.display.ru === "Арболит")) { // Арболит
+                thicknesses = [200, 250, 300, 400];
+            } else if (materialValue === 0.30) { // Опилкобетон
+                thicknesses = [300, 350, 400, 450];
+            } else if (materialValue === 1.69) { // Железобетон
+                thicknesses = [150, 200, 220, 250, 300, 350, 380, 400, 450, 500, 550, 600];
+            }
+            
+            return thicknesses;
+        }
+
+        // Переводы
+        const translations = {
+            en: {
+                'app.title': 'Thermal Calculator',
+                'app.subtitle': 'Insulation calculation',
+                'section.country': 'Country',
+                'section.params': 'Parameters',
+                'country.ua': 'Ukraine',
+                'country.ru': 'Russia',
+                'country.by': 'Belarus',
+                'field.city': 'City',
+                'field.material': 'Wall material',
+                'field.thickness': 'Wall thickness',
+                'field.insulation': 'Insulation',
+                'result.title': 'Insulation thickness',
+                'result.mm': 'mm',
+                'result.rnorm': 'Rnorm:',
+                'result.rwall': 'Rwall:',
+                'result.rinsul': 'Rinsul:',
+                'result.pie': '📋 Wall build-up:',
+                'result.materials': '📊 Characteristics',
+                'warning.title': '⚠️ Important',
+                'warning.text1': 'Use thin-bed adhesive for aerated concrete',
+                'warning.text2': 'Warm mixes with perlite for brick',
+                'footer.terms': 'Terms',
+                'footer.privacy': 'Privacy',
+                'footer.copyright': 'Yevhen Vashkevych',
+                'layer.interior': 'Interior:',
+                'layer.interior.desc': 'plaster',
+                'layer.wall': 'Wall:',
+                'layer.insulation': 'Insulation:',
+                'layer.wind': 'Wind barrier:',
+                'layer.wind.desc': 'membrane',
+                'layer.gap': 'Vent gap:',
+                'layer.gap.desc': '40-60 mm',
+                'layer.exterior': 'Exterior:',
+                'layer.exterior.vent': 'cladding',
+                'layer.exterior.wet': 'plaster',
+                'layer.reinforce': 'Reinforcing:',
+                'layer.reinforce.desc': 'mesh + adhesive',
+                'layer.primer': 'Primer:',
+                'layer.primer.desc': 'primer',
+                'layer.complies': '✅ Meets standards',
+                'thickness': 'thickness',
+                'density': 'Density:',
+                'strength': 'Strength:',
+                'features': 'Features:',
+                'flammability': 'Flammability:'
+            },
+            de: {
+                'app.title': 'Wärmerechner',
+                'app.subtitle': 'Dämmberechnung',
+                'section.country': 'Land',
+                'section.params': 'Parameter',
+                'country.ua': 'Ukraine',
+                'country.ru': 'Russland',
+                'country.by': 'Belarus',
+                'field.city': 'Stadt',
+                'field.material': 'Wandmaterial',
+                'field.thickness': 'Wandstärke',
+                'field.insulation': 'Dämmung',
+                'result.title': 'Dämmstärke',
+                'result.mm': 'mm',
+                'result.rnorm': 'Rnorm:',
+                'result.rwall': 'Rwand:',
+                'result.rinsul': 'Rdämm:',
+                'result.pie': '📋 Wandaufbau:',
+                'result.materials': '📊 Eigenschaften',
+                'warning.title': '⚠️ Wichtig',
+                'warning.text1': 'Dünnbettkleber für Porenbeton',
+                'warning.text2': 'Warme Mörtel für Ziegel',
+                'footer.terms': 'Nutzung',
+                'footer.privacy': 'Datenschutz',
+                'footer.copyright': 'Evgeniy Vashkevich',
+                'layer.interior': 'Innen:',
+                'layer.interior.desc': 'Putz',
+                'layer.wall': 'Wand:',
+                'layer.insulation': 'Dämmung:',
+                'layer.wind': 'Windschutz:',
+                'layer.wind.desc': 'Membran',
+                'layer.gap': 'Lüftung:',
+                'layer.gap.desc': '40-60 mm',
+                'layer.exterior': 'Außen:',
+                'layer.exterior.vent': 'Verkleidung',
+                'layer.exterior.wet': 'Putz',
+                'layer.reinforce': 'Armierung:',
+                'layer.reinforce.desc': 'Gewebe + Kleber',
+                'layer.primer': 'Grundierung:',
+                'layer.primer.desc': 'Grundierung',
+                'layer.complies': '✅ Entspricht Normen',
+                'thickness': 'Stärke',
+                'density': 'Dichte:',
+                'strength': 'Festigkeit:',
+                'features': 'Eigenschaften:',
+                'flammability': 'Entflammbarkeit:'
+            },
+            ru: {
+                'app.title': 'Теплотехнический калькулятор',
+                'app.subtitle': 'Расчёт утеплителя',
+                'section.country': 'Страна',
+                'section.params': 'Параметры',
+                'country.ua': 'Украина',
+                'country.ru': 'Россия',
+                'country.by': 'Беларусь',
+                'field.city': 'Город',
+                'field.material': 'Материал стены',
+                'field.thickness': 'Толщина стены',
+                'field.insulation': 'Утеплитель',
+                'result.title': 'Толщина утеплителя',
+                'result.mm': 'мм',
+                'result.rnorm': 'Rнорм:',
+                'result.rwall': 'Rстены:',
+                'result.rinsul': 'Rут:',
+                'result.pie': '📋 Пирог стены:',
+                'result.materials': '📊 Характеристики',
+                'warning.title': '⚠️ Важно',
+                'warning.text1': 'Для газоблоков используйте тонкошовный клей',
+                'warning.text2': 'Для кирпича - тёплые смеси',
+                'footer.terms': 'Условия',
+                'footer.privacy': 'Конфиденциальность',
+                'footer.copyright': 'Евгений Вашкевич',
+                'layer.interior': 'Внутри:',
+                'layer.interior.desc': 'штукатурка',
+                'layer.wall': 'Стена:',
+                'layer.insulation': 'Утеплитель:',
+                'layer.wind': 'Ветрозащита:',
+                'layer.wind.desc': 'мембрана',
+                'layer.gap': 'Вентзазор:',
+                'layer.gap.desc': '40-60 мм',
+                'layer.exterior': 'Снаружи:',
+                'layer.exterior.vent': 'облицовка',
+                'layer.exterior.wet': 'штукатурка',
+                'layer.reinforce': 'Армирование:',
+                'layer.reinforce.desc': 'сетка + клей',
+                'layer.primer': 'Грунтовка:',
+                'layer.primer.desc': 'грунт',
+                'layer.complies': '✅ Соответствует нормам',
+                'thickness': 'толщиной',
+                'density': 'Плотность:',
+                'strength': 'Прочность:',
+                'features': 'Особенности:',
+                'flammability': 'Горючесть:'
+            },
+            ua: {
+                'app.title': 'Теплотехнічний калькулятор',
+                'app.subtitle': 'Розрахунок утеплювача',
+                'section.country': 'Країна',
+                'section.params': 'Параметри',
+                'country.ua': 'Україна',
+                'country.ru': 'Росія',
+                'country.by': 'Білорусь',
+                'field.city': 'Місто',
+                'field.material': 'Матеріал стіни',
+                'field.thickness': 'Товщина стіни',
+                'field.insulation': 'Утеплювач',
+                'result.title': 'Товщина утеплювача',
+                'result.mm': 'мм',
+                'result.rnorm': 'Rнорм:',
+                'result.rwall': 'Rстіни:',
+                'result.rinsul': 'Rут:',
+                'result.pie': '📋 Пиріг стіни:',
+                'result.materials': '📊 Характеристики',
+                'warning.title': '⚠️ Важливо',
+                'warning.text1': 'Для газоблоків використовуйте тонкошовний клей',
+                'warning.text2': 'Для цегли - теплі суміші',
+                'footer.terms': 'Умови',
+                'footer.privacy': 'Конфіденційність',
+                'footer.copyright': 'Євген Вашкевич',
+                'layer.interior': 'Всередині:',
+                'layer.interior.desc': 'штукатурка',
+                'layer.wall': 'Стіна:',
+                'layer.insulation': 'Утеплювач:',
+                'layer.wind': 'Вітрозахист:',
+                'layer.wind.desc': 'мембрана',
+                'layer.gap': 'Вентзазор:',
+                'layer.gap.desc': '40-60 мм',
+                'layer.exterior': 'Зовні:',
+                'layer.exterior.vent': 'облицювання',
+                'layer.exterior.wet': 'штукатурка',
+                'layer.reinforce': 'Армування:',
+                'layer.reinforce.desc': 'сітка + клей',
+                'layer.primer': 'Ґрунтовка:',
+                'layer.primer.desc': 'ґрунт',
+                'layer.complies': '✅ Відповідає нормам',
+                'thickness': 'товщиною',
+                'density': 'Щільність:',
+                'strength': 'Міцність:',
+                'features': 'Особливості:',
+                'flammability': 'Горючість:'
+            }
+        };
+
+        // ==================== СОСТОЯНИЕ ====================
+        let currentCountry = 'ua';
+        let currentLang = 'ru';
+
+        // Загружаем сохранённый язык
+        const savedLang = localStorage.getItem('selectedLang');
+        if (savedLang) currentLang = savedLang;
+
+        // ==================== ФУНКЦИИ ====================
+
+        // Заполнение выпадающих списков
+        function populateMaterialSelect() {
+            const select = document.getElementById('materialSelect');
+            select.innerHTML = '';
+            materials.forEach(m => {
+                const option = document.createElement('option');
+                option.value = m.value;
+                option.textContent = m.display[currentLang] || m.display.ru;
+                select.appendChild(option);
+            });
+        }
+
+        function populateInsulationSelect() {
+            const select = document.getElementById('insulationSelect');
+            select.innerHTML = '';
+            insulations.forEach(i => {
+                const option = document.createElement('option');
+                option.value = i.value;
+                option.textContent = i.display[currentLang] || i.display.ru;
+                select.appendChild(option);
+            });
+        }
+
+        function updateCityList() {
+            const select = document.getElementById('citySelect');
+            select.innerHTML = '';
+            const cities = citiesData[currentCountry];
+            for (let key in cities) {
+                const option = document.createElement('option');
+                option.value = key;
+                option.textContent = `${cities[key][currentLang] || key} (R=${cities[key].r})`;
+                select.appendChild(option);
+            }
+        }
+
+        function updateCityR() {
+            const select = document.getElementById('citySelect');
+            const cityKey = select.value;
+            const r = citiesData[currentCountry][cityKey]?.r || 3.0;
+            document.getElementById('rNorm').textContent = r.toFixed(2) + ' м²·К/Вт';
+            calculateThickness();
+        }
+
+        function updateThicknessOptions() {
+            const materialSelect = document.getElementById('materialSelect');
+            const materialValue = parseFloat(materialSelect.value);
+            const thicknesses = getThicknessOptions(materialValue);
+            
+            const select = document.getElementById('wallThickness');
+            select.innerHTML = '';
+            thicknesses.forEach(t => {
+                const option = document.createElement('option');
+                option.value = t;
+                option.textContent = t + ' мм';
+                select.appendChild(option);
+            });
+        }
+
+        function calculateThickness() {
+            const rNormText = document.getElementById('rNorm').textContent;
+            const rNorm = parseFloat(rNormText) || 3.0;
+            
+            const materialLambda = parseFloat(document.getElementById('materialSelect').value) || 0.1;
+            const wallThicknessMm = parseFloat(document.getElementById('wallThickness').value) || 300;
+            const insulationLambda = parseFloat(document.getElementById('insulationSelect').value) || 0.04;
+            
+            const wallThicknessM = wallThicknessMm / 1000;
+            const rWall = wallThicknessM / materialLambda;
+            const rInsulation = Math.max(0, rNorm - rWall);
+            
+            let insulationThickness = Math.ceil(rInsulation * insulationLambda * 1000 / 10) * 10;
+            if (insulationThickness < 10) insulationThickness = 0;
+            
+            document.getElementById('result').innerHTML = insulationThickness + ' <small>' + translations[currentLang]['result.mm'] + '</small>';
+            document.getElementById('rWall').textContent = rWall.toFixed(2) + ' м²·К/Вт';
+            document.getElementById('rInsulation').textContent = rInsulation.toFixed(2) + ' м²·К/Вт';
+            
+            // Пирог стены
+            const t = translations[currentLang];
+            let pieHtml = '';
+            
+            if (insulationThickness <= 0) {
+                pieHtml = `
+                    <div class="pie-layer"><span class="layer-name">${t['layer.interior']}</span><span class="layer-desc">${t['layer.interior.desc']}</span></div>
+                    <div class="pie-layer"><span class="layer-name">${t['layer.wall']}</span><span class="layer-desc">Стіна ${wallThicknessMm} мм</span></div>
+                    <div class="pie-layer"><span class="layer-name">${t['layer.exterior']}</span><span class="layer-desc">${t['layer.exterior.wet']}</span></div>
+                    <div style="margin-top:8px; padding:8px; background:var(--accent-light); border-radius:8px; text-align:center;">${t['layer.complies']}</div>
+                `;
+            } else {
+                pieHtml = `
+                    <div class="pie-layer"><span class="layer-name">${t['layer.interior']}</span><span class="layer-desc">${t['layer.interior.desc']}</span></div>
+                    <div class="pie-layer"><span class="layer-name">${t['layer.wall']}</span><span class="layer-desc">Стіна ${wallThicknessMm} мм</span></div>
+                    <div class="pie-layer"><span class="layer-name">${t['layer.insulation']}</span><span class="layer-desc">${insulationThickness} мм</span></div>
+                    <div class="pie-layer"><span class="layer-name">${t['layer.exterior']}</span><span class="layer-desc">${t['layer.exterior.wet']}</span></div>
+                `;
+            }
+            
+            document.getElementById('pieLayers').innerHTML = pieHtml;
+            
+            // Характеристики
+            document.getElementById('materialCharacteristics').innerHTML = `
+                <div class="pie-layer"><span class="layer-name">${t['density']}</span><span class="layer-desc">~500 кг/м³</span></div>
+                <div class="pie-layer"><span class="layer-name">${t['features']}</span><span class="layer-desc">Стандартний матеріал</span></div>
+            `;
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            
+            // Обновляем тексты
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    el.textContent = translations[lang][key];
+                }
+            });
+            
+            // Обновляем селекты
+            populateMaterialSelect();
+            populateInsulationSelect();
+            updateCityList();
+            updateCityR();
+        }
+
+        function setCountry(country) {
+            currentCountry = country;
+            document.querySelectorAll('.country-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            updateCityList();
+            updateCityR();
+        }
+
+        // ==================== ИНИЦИАЛИЗАЦИЯ ====================
+        window.onload = function() {
+            // Устанавливаем язык
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                if (btn.dataset.lang === currentLang) {
+                    btn.classList.add('active');
+                }
+                btn.addEventListener('click', function() {
+                    const lang = this.dataset.lang;
+                    localStorage.setItem('selectedLang', lang);
+                    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    applyLanguage(lang);
+                });
+            });
+            
+            // Заполняем все списки
+            populateMaterialSelect();
+            populateInsulationSelect();
+            updateCityList();
+            updateThicknessOptions();
+            
+            // Первый расчёт
+            setTimeout(() => {
+                updateCityR();
+            }, 100);
+        };
+    </script>
+</body>
+</html>

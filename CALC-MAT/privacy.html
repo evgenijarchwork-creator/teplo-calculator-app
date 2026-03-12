@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Політика конфіденційності</title>
+    <meta name="description" content="Політика конфіденційності та обробки персональних даних">
+    
+    <!-- Цвета для мобильных браузеров -->
+    <meta name="theme-color" content="#3a5f56">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Конфіденційність">
+    
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #1e1e1e;
+            --text-light: #5e5e5e;
+            --accent: #3a5f56;
+            --accent-light: #eaf4f0;
+            --border: #e0e0e0;
+            --card-bg: #f9f9f9;
+            --spacing: clamp(1.5rem, 5vw, 3rem);
+            --safe-area: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.5;
+            font-weight: 400;
+            font-size: 15px;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+
+        h1, h2, h3 {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        h1 {
+            font-size: 26px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 20px;
+            margin: 1.5rem 0 0.8rem;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        h3 {
+            font-size: 17px;
+            margin: 1.2rem 0 0.5rem;
+            font-weight: 500;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Контейнер */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 16px;
+        }
+
+        /* Шапка приложения */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .app-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 8px rgba(58, 95, 86, 0.2);
+        }
+
+        .app-icon img {
+            width: 32px;
+            height: 32px;
+            object-fit: contain;
+        }
+
+        .app-title {
+            flex: 1;
+        }
+
+        .app-title h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 2px;
+        }
+
+        .app-title p {
+            font-size: 13px;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Переключатель языков */
+        .lang-switcher {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+
+        .lang-btn {
+            flex: 1;
+            padding: 10px 4px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .lang-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        /* Карточка */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .last-updated {
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .highlight {
+            background: var(--accent-light);
+            padding: 16px;
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-size: 14px;
+        }
+
+        .highlight p {
+            margin-bottom: 0;
+            color: var(--text);
+        }
+
+        ul, ol {
+            margin: 0.8rem 0 1.2rem 1.2rem;
+            color: var(--text-light);
+        }
+
+        li {
+            margin-bottom: 0.6rem;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Контакты */
+        .contact-info {
+            background: white;
+            border-radius: 12px;
+            padding: 16px;
+            margin: 1rem 0;
+            font-size: 14px;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Футер */
+        .footer {
+            margin-top: 24px;
+            padding: 16px 0;
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+        }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 8px;
+        }
+
+        .legal-links a {
+            color: var(--text-light);
+            text-decoration: underline;
+            font-size: 11px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 12px 0 8px;
+        }
+
+        .social-links a {
+            color: var(--text-light);
+            font-size: 13px;
+            font-weight: 400;
+        }
+
+        .social-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Кнопка назад */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-bottom: 16px;
+            padding: 8px 0;
+            color: var(--accent);
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .back-button:before {
+            content: "←";
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        /* Адаптация для очень маленьких экранов */
+        @media (max-width: 360px) {
+            .app-container { padding: 12px; }
+            h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+        }
+
+        /* Для безопасной зоны iPhone */
+        @supports (padding: max(0px)) {
+            .app-container {
+                padding-left: max(16px, env(safe-area-inset-left));
+                padding-right: max(16px, env(safe-area-inset-right));
+                padding-bottom: max(16px, env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Шапка приложения -->
+        <div class="app-header">
+            <div class="app-icon">
+                <img src="logo-calc.png" alt="Логотип" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\' viewBox=\'0 0 24 24\' fill=\'white\'><path d=\'M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-2 4h-4v2h4v2h-4v2h4v2h-6V7h6v2zM7 7h4v10H7V7z\'/></svg>'">
+            </div>
+            <div class="app-title">
+                <h1 data-i18n="app.title">Теплотехнічний калькулятор</h1>
+                <p data-i18n="app.subtitle">Розрахунок утеплювача</p>
+            </div>
+        </div>
+
+        <!-- Переключатель языков -->
+        <div class="lang-switcher">
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="de">DE</button>
+            <button class="lang-btn active" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="ua">UA</button>
+        </div>
+
+        <!-- Кнопка назад - ИСПРАВЛЕНО: теперь ведет на index.html -->
+        <a href="index.html" class="back-button" data-i18n="back">← Повернутися до калькулятора</a>
+
+        <!-- Основной контент -->
+        <div class="card">
+            <h1 data-i18n="privacy.title">Політика конфіденційності</h1>
+            <div class="last-updated" data-i18n="privacy.lastUpdated">Останнє оновлення: 12 березня 2026 р.</div>
+
+            <div class="highlight" data-i18n="privacy.intro">
+                <strong>Ваша конфіденційність важлива для нас.</strong> Ця політика пояснює, які дані ми збираємо, як їх використовуємо та захищаємо.
+            </div>
+
+            <h2 data-i18n="privacy.section1.title">1. Які дані ми збираємо</h2>
+            <p data-i18n="privacy.section1.p1">При використанні калькулятора утеплення ми можемо збирати наступні дані:</p>
+            <ul>
+                <li data-i18n="privacy.section1.li1"><strong>Технічні дані:</strong> IP-адреса, тип браузера, операційна система, час відвідування, сторінки, які ви переглядаєте.</li>
+                <li data-i18n="privacy.section1.li2"><strong>Дані, що вводяться в калькулятор:</strong> вибране місто, матеріали стіни, товщина стіни, тип утеплювача. Ці дані використовуються тільки для розрахунку в поточній сесії і не зберігаються на сервері.</li>
+                <li data-i18n="privacy.section1.li3"><strong>Дані форми зворотного зв'язку:</strong> ім'я, email, Telegram/WhatsApp, повідомлення — якщо ви заповнюєте контактну форму.</li>
+            </ul>
+            <p data-i18n="privacy.section1.p2">Ми <strong>не збираємо</strong> персональні дані без вашої згоди і не вимагаємо реєстрації для використання калькулятора.</p>
+
+            <h2 data-i18n="privacy.section2.title">2. Як ми використовуємо ваші дані</h2>
+            <p data-i18n="privacy.section2.p1">Зібрані дані використовуються для:</p>
+            <ul>
+                <li data-i18n="privacy.section2.li1">Забезпечення роботи калькулятора та відображення результатів розрахунку.</li>
+                <li data-i18n="privacy.section2.li2">Поліпшення функціональності та зручності використання сайту.</li>
+                <li data-i18n="privacy.section2.li3">Відповіді на ваші запити, надіслані через форму зворотного зв'язку.</li>
+                <li data-i18n="privacy.section2.li4">Збору анонімної статистики використання (кількість відвідувань, популярні матеріали).</li>
+            </ul>
+            <p data-i18n="privacy.section2.p2">Ми не передаємо ваші дані третім особам, за винятком випадків, передбачених законодавством.</p>
+
+            <h2 data-i18n="privacy.section3.title">3. Файли cookie</h2>
+            <p data-i18n="privacy.section3.p1">Наш сайт використовує файли cookie для:</p>
+            <ul>
+                <li data-i18n="privacy.section3.li1">Збереження вибраної мови сайту (через localStorage).</li>
+                <li data-i18n="privacy.section3.li2">Збору анонімної статистики відвідувань.</li>
+            </ul>
+            <p data-i18n="privacy.section3.p2">Ви можете вимкнути cookie в налаштуваннях браузера, але це може вплинути на роботу деяких функцій сайту.</p>
+
+            <h2 data-i18n="privacy.section4.title">4. Захист даних</h2>
+            <p data-i18n="privacy.section4.p1">Ми вживаємо розумних заходів для захисту ваших даних від несанкціонованого доступу, зміни або знищення. Всі дані, що передаються через форму зворотного зв'язку, захищені протоколом HTTPS.</p>
+
+            <h2 data-i18n="privacy.section5.title">5. Сторонні сервіси</h2>
+            <p data-i18n="privacy.section5.p1">На нашому сайті можуть використовуватися сторонні сервіси:</p>
+            <ul>
+                <li data-i18n="privacy.section5.li1"><strong>Formspree</strong> — для обробки форм зворотного зв'язку. Дані передаються на сервери Formspree відповідно до їх <a href="https://formspree.io/legal/privacy-policy/" target="_blank">політики конфіденційності</a>.</li>
+                <li data-i18n="privacy.section5.li2"><strong>YouTube</strong> — для вбудовування відео. YouTube може збирати дані відповідно до <a href="https://policies.google.com/privacy" target="_blank">політики Google</a>.</li>
+            </ul>
+
+            <h2 data-i18n="privacy.section6.title">6. Ваші права</h2>
+            <p data-i18n="privacy.section6.p1">Ви маєте право:</p>
+            <ul>
+                <li data-i18n="privacy.section6.li1">Запросити інформацію про те, які дані ми зберігаємо.</li>
+                <li data-i18n="privacy.section6.li2">Вимагати видалення ваших персональних даних.</li>
+                <li data-i18n="privacy.section6.li3">Відкликати згоду на обробку даних.</li>
+            </ul>
+            <p data-i18n="privacy.section6.p2">Для реалізації цих прав зв'яжіться з нами за контактами нижче.</p>
+
+            <h2 data-i18n="privacy.section7.title">7. Зміни політики</h2>
+            <p data-i18n="privacy.section7.p1">Ми залишаємо за собою право оновлювати політику конфіденційності. Актуальна версія завжди доступна на цій сторінці.</p>
+
+            <h2 data-i18n="privacy.section8.title">8. Контакти</h2>
+            <div class="contact-info">
+                <p><strong>Email:</strong> evgenijarch.work@gmail.com</p>
+                <p><strong>Telegram:</strong> t.me/vashkevych_architect</p>
+                <p><strong>YouTube:</strong> youtube.com/@vashkevych_architect</p>
+            </div>
+
+            <div class="highlight" style="margin-top: 2rem;" data-i18n="privacy.final">
+                <p>Використовуючи наш сайт і калькулятор, ви підтверджуєте свою згоду з цією політикою конфіденційності.</p>
+            </div>
+        </div>
+
+        <!-- Футер -->
+        <div class="footer">
+            <div>© <span data-i18n="footer.copyright">Євген Вашкевич</span> <span id="current-year"></span></div>
+            <div class="social-links">
+                <a href="https://t.me/vashkevych_architect" target="_blank">Telegram</a>
+                <a href="https://youtube.com/channel/UCfRWVgM8EBRxRM2S5b30shA" target="_blank">YouTube</a>
+                <a href="mailto:evgenijarch.work@gmail.com">Email</a>
+            </div>
+            <div class="legal-links">
+                <a href="terms.html" data-i18n="footer.terms">Умови</a> · 
+                <a href="privacy.html" data-i18n="footer.privacy">Конфіденційність</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Год в футере
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+
+        // Полные переводы для всех языков
+        const translations = {
+            ru: {
+                'app.title': 'Теплотехнический калькулятор',
+                'app.subtitle': 'Расчёт утеплителя',
+                'back': '← Вернуться к калькулятору',
+                'footer.terms': 'Условия',
+                'footer.privacy': 'Конфиденциальность',
+                'footer.copyright': 'Евгений Вашкевич',
+                'privacy.title': 'Политика конфиденциальности',
+                'privacy.lastUpdated': 'Последнее обновление: 12 марта 2026 г.',
+                'privacy.intro': '<strong>Ваша конфиденциальность важна для нас.</strong> Эта политика объясняет, какие данные мы собираем, как их используем и защищаем.',
+                'privacy.section1.title': '1. Какие данные мы собираем',
+                'privacy.section1.p1': 'При использовании калькулятора утепления мы можем собирать следующие данные:',
+                'privacy.section1.li1': '<strong>Технические данные:</strong> IP-адрес, тип браузера, операционная система, время посещения, страницы, которые вы просматриваете.',
+                'privacy.section1.li2': '<strong>Данные, вводимые в калькулятор:</strong> выбранный город, материалы стены, толщина стены, тип утеплителя. Эти данные используются только для расчёта в текущей сессии и не сохраняются на сервере.',
+                'privacy.section1.li3': '<strong>Данные формы обратной связи:</strong> имя, email, Telegram/WhatsApp, сообщение — если вы заполняете контактную форму.',
+                'privacy.section1.p2': 'Мы <strong>не собираем</strong> персональные данные без вашего согласия и не требуем регистрации для использования калькулятора.',
+                'privacy.section2.title': '2. Как мы используем ваши данные',
+                'privacy.section2.p1': 'Собранные данные используются для:',
+                'privacy.section2.li1': 'Обеспечения работы калькулятора и отображения результатов расчёта.',
+                'privacy.section2.li2': 'Улучшения функциональности и удобства использования сайта.',
+                'privacy.section2.li3': 'Ответа на ваши запросы, отправленные через форму обратной связи.',
+                'privacy.section2.li4': 'Сбора анонимной статистики использования (количество посещений, популярные материалы).',
+                'privacy.section2.p2': 'Мы не передаём ваши данные третьим лицам, за исключением случаев, предусмотренных законодательством.',
+                'privacy.section3.title': '3. Файлы cookie',
+                'privacy.section3.p1': 'Наш сайт использует файлы cookie для:',
+                'privacy.section3.li1': 'Сохранения выбранного языка сайта (через localStorage).',
+                'privacy.section3.li2': 'Сбора анонимной статистики посещений.',
+                'privacy.section3.p2': 'Вы можете отключить cookie в настройках браузера, но это может повлиять на работу некоторых функций сайта.',
+                'privacy.section4.title': '4. Защита данных',
+                'privacy.section4.p1': 'Мы принимаем разумные меры для защиты ваших данных от несанкционированного доступа, изменения или уничтожения. Все данные, передаваемые через форму обратной связи, защищены протоколом HTTPS.',
+                'privacy.section5.title': '5. Сторонние сервисы',
+                'privacy.section5.p1': 'На нашем сайте могут использоваться сторонние сервисы:',
+                'privacy.section5.li1': '<strong>Formspree</strong> — для обработки форм обратной связи. Данные передаются на серверы Formspree в соответствии с их <a href="https://formspree.io/legal/privacy-policy/" target="_blank">политикой конфиденциальности</a>.',
+                'privacy.section5.li2': '<strong>YouTube</strong> — для встраивания видео. YouTube может собирать данные в соответствии с <a href="https://policies.google.com/privacy" target="_blank">политикой Google</a>.',
+                'privacy.section6.title': '6. Ваши права',
+                'privacy.section6.p1': 'Вы имеете право:',
+                'privacy.section6.li1': 'Запросить информацию о том, какие данные мы храним.',
+                'privacy.section6.li2': 'Потребовать удаления ваших персональных данных.',
+                'privacy.section6.li3': 'Отозвать согласие на обработку данных.',
+                'privacy.section6.p2': 'Для реализации этих прав свяжитесь с нами по контактам ниже.',
+                'privacy.section7.title': '7. Изменения политики',
+                'privacy.section7.p1': 'Мы оставляем за собой право обновлять политику конфиденциальности. Актуальная версия всегда доступна на этой странице.',
+                'privacy.section8.title': '8. Контакты',
+                'privacy.final': '<p>Используя наш сайт и калькулятор, вы подтверждаете своё согласие с настоящей политикой конфиденциальности.</p>'
+            },
+            ua: {
+                'app.title': 'Теплотехнічний калькулятор',
+                'app.subtitle': 'Розрахунок утеплювача',
+                'back': '← Повернутися до калькулятора',
+                'footer.terms': 'Умови',
+                'footer.privacy': 'Конфіденційність',
+                'footer.copyright': 'Євген Вашкевич',
+                'privacy.title': 'Політика конфіденційності',
+                'privacy.lastUpdated': 'Останнє оновлення: 12 березня 2026 р.',
+                'privacy.intro': '<strong>Ваша конфіденційність важлива для нас.</strong> Ця політика пояснює, які дані ми збираємо, як їх використовуємо та захищаємо.',
+                'privacy.section1.title': '1. Які дані ми збираємо',
+                'privacy.section1.p1': 'При використанні калькулятора утеплення ми можемо збирати наступні дані:',
+                'privacy.section1.li1': '<strong>Технічні дані:</strong> IP-адреса, тип браузера, операційна система, час відвідування, сторінки, які ви переглядаєте.',
+                'privacy.section1.li2': '<strong>Дані, що вводяться в калькулятор:</strong> вибране місто, матеріали стіни, товщина стіни, тип утеплювача. Ці дані використовуються тільки для розрахунку в поточній сесії і не зберігаються на сервері.',
+                'privacy.section1.li3': '<strong>Дані форми зворотного зв\'язку:</strong> ім\'я, email, Telegram/WhatsApp, повідомлення — якщо ви заповнюєте контактну форму.',
+                'privacy.section1.p2': 'Ми <strong>не збираємо</strong> персональні дані без вашої згоди і не вимагаємо реєстрації для використання калькулятора.',
+                'privacy.section2.title': '2. Як ми використовуємо ваші дані',
+                'privacy.section2.p1': 'Зібрані дані використовуються для:',
+                'privacy.section2.li1': 'Забезпечення роботи калькулятора та відображення результатів розрахунку.',
+                'privacy.section2.li2': 'Поліпшення функціональності та зручності використання сайту.',
+                'privacy.section2.li3': 'Відповіді на ваші запити, надіслані через форму зворотного зв\'язку.',
+                'privacy.section2.li4': 'Збору анонімної статистики використання (кількість відвідувань, популярні матеріали).',
+                'privacy.section2.p2': 'Ми не передаємо ваші дані третім особам, за винятком випадків, передбачених законодавством.',
+                'privacy.section3.title': '3. Файли cookie',
+                'privacy.section3.p1': 'Наш сайт використовує файли cookie для:',
+                'privacy.section3.li1': 'Збереження вибраної мови сайту (через localStorage).',
+                'privacy.section3.li2': 'Збору анонімної статистики відвідувань.',
+                'privacy.section3.p2': 'Ви можете вимкнути cookie в налаштуваннях браузера, але це може вплинути на роботу деяких функцій сайту.',
+                'privacy.section4.title': '4. Захист даних',
+                'privacy.section4.p1': 'Ми вживаємо розумних заходів для захисту ваших даних від несанкціонованого доступу, зміни або знищення. Всі дані, що передаються через форму зворотного зв\'язку, захищені протоколом HTTPS.',
+                'privacy.section5.title': '5. Сторонні сервіси',
+                'privacy.section5.p1': 'На нашому сайті можуть використовуватися сторонні сервіси:',
+                'privacy.section5.li1': '<strong>Formspree</strong> — для обробки форм зворотного зв\'язку. Дані передаються на сервери Formspree відповідно до їх <a href="https://formspree.io/legal/privacy-policy/" target="_blank">політики конфіденційності</a>.',
+                'privacy.section5.li2': '<strong>YouTube</strong> — для вбудовування відео. YouTube може збирати дані відповідно до <a href="https://policies.google.com/privacy" target="_blank">політики Google</a>.',
+                'privacy.section6.title': '6. Ваші права',
+                'privacy.section6.p1': 'Ви маєте право:',
+                'privacy.section6.li1': 'Запросити інформацію про те, які дані ми зберігаємо.',
+                'privacy.section6.li2': 'Вимагати видалення ваших персональних даних.',
+                'privacy.section6.li3': 'Відкликати згоду на обробку даних.',
+                'privacy.section6.p2': 'Для реалізації цих прав зв\'яжіться з нами за контактами нижче.',
+                'privacy.section7.title': '7. Зміни політики',
+                'privacy.section7.p1': 'Ми залишаємо за собою право оновлювати політику конфіденційності. Актуальна версія завжди доступна на цій сторінці.',
+                'privacy.section8.title': '8. Контакти',
+                'privacy.final': '<p>Використовуючи наш сайт і калькулятор, ви підтверджуєте свою згоду з цією політикою конфіденційності.</p>'
+            },
+            en: {
+                'app.title': 'Thermal Calculator',
+                'app.subtitle': 'Insulation calculation',
+                'back': '← Back to calculator',
+                'footer.terms': 'Terms',
+                'footer.privacy': 'Privacy',
+                'footer.copyright': 'Yevhen Vashkevych',
+                'privacy.title': 'Privacy Policy',
+                'privacy.lastUpdated': 'Last updated: March 12, 2026',
+                'privacy.intro': '<strong>Your privacy is important to us.</strong> This policy explains what data we collect, how we use and protect it.',
+                'privacy.section1.title': '1. What data we collect',
+                'privacy.section1.p1': 'When using the insulation calculator, we may collect the following data:',
+                'privacy.section1.li1': '<strong>Technical data:</strong> IP address, browser type, operating system, time of visit, pages you view.',
+                'privacy.section1.li2': '<strong>Calculator input data:</strong> selected city, wall materials, wall thickness, insulation type. This data is used only for calculation in the current session and is not stored on the server.',
+                'privacy.section1.li3': '<strong>Contact form data:</strong> name, email, Telegram/WhatsApp, message — if you fill out the contact form.',
+                'privacy.section1.p2': 'We <strong>do not collect</strong> personal data without your consent and do not require registration to use the calculator.',
+                'privacy.section2.title': '2. How we use your data',
+                'privacy.section2.p1': 'The collected data is used for:',
+                'privacy.section2.li1': 'Ensuring the calculator works and displaying calculation results.',
+                'privacy.section2.li2': 'Improving the functionality and usability of the site.',
+                'privacy.section2.li3': 'Responding to your requests sent through the contact form.',
+                'privacy.section2.li4': 'Collecting anonymous usage statistics (number of visits, popular materials).',
+                'privacy.section2.p2': 'We do not transfer your data to third parties, except as required by law.',
+                'privacy.section3.title': '3. Cookies',
+                'privacy.section3.p1': 'Our website uses cookies for:',
+                'privacy.section3.li1': 'Saving the selected language (via localStorage).',
+                'privacy.section3.li2': 'Collecting anonymous visit statistics.',
+                'privacy.section3.p2': 'You can disable cookies in your browser settings, but this may affect the functionality of some site features.',
+                'privacy.section4.title': '4. Data protection',
+                'privacy.section4.p1': 'We take reasonable measures to protect your data from unauthorized access, alteration, or destruction. All data transmitted through the contact form is protected by HTTPS protocol.',
+                'privacy.section5.title': '5. Third-party services',
+                'privacy.section5.p1': 'Our website may use third-party services:',
+                'privacy.section5.li1': '<strong>Formspree</strong> — for processing contact forms. Data is transmitted to Formspree servers in accordance with their <a href="https://formspree.io/legal/privacy-policy/" target="_blank">privacy policy</a>.',
+                'privacy.section5.li2': '<strong>YouTube</strong> — for embedding videos. YouTube may collect data in accordance with <a href="https://policies.google.com/privacy" target="_blank">Google\'s privacy policy</a>.',
+                'privacy.section6.title': '6. Your rights',
+                'privacy.section6.p1': 'You have the right to:',
+                'privacy.section6.li1': 'Request information about what data we store.',
+                'privacy.section6.li2': 'Request deletion of your personal data.',
+                'privacy.section6.li3': 'Withdraw consent for data processing.',
+                'privacy.section6.p2': 'To exercise these rights, please contact us using the contacts below.',
+                'privacy.section7.title': '7. Policy changes',
+                'privacy.section7.p1': 'We reserve the right to update the privacy policy. The current version is always available on this page.',
+                'privacy.section8.title': '8. Contacts',
+                'privacy.final': '<p>By using our website and calculator, you confirm your agreement with this privacy policy.</p>'
+            },
+            de: {
+                'app.title': 'Wärmerechner',
+                'app.subtitle': 'Dämmberechnung',
+                'back': '← Zurück zum Rechner',
+                'footer.terms': 'Nutzung',
+                'footer.privacy': 'Datenschutz',
+                'footer.copyright': 'Evgeniy Vashkevich',
+                'privacy.title': 'Datenschutzerklärung',
+                'privacy.lastUpdated': 'Zuletzt aktualisiert: 12. März 2026',
+                'privacy.intro': '<strong>Ihre Privatsphäre ist uns wichtig.</strong> Diese Datenschutzerklärung erläutert, welche Daten wir erheben, wie wir sie verwenden und schützen.',
+                'privacy.section1.title': '1. Welche Daten wir erheben',
+                'privacy.section1.p1': 'Bei der Nutzung des Dämmungsrechners können wir folgende Daten erheben:',
+                'privacy.section1.li1': '<strong>Technische Daten:</strong> IP-Adresse, Browsertyp, Betriebssystem, Besuchszeit, besuchte Seiten.',
+                'privacy.section1.li2': '<strong>Im Rechner eingegebene Daten:</strong> ausgewählte Stadt, Wandmaterialien, Wandstärke, Dämmstofftyp. Diese Daten werden nur für die Berechnung in der aktuellen Sitzung verwendet und nicht auf dem Server gespeichert.',
+                'privacy.section1.li3': '<strong>Kontaktformulardaten:</strong> Name, E-Mail, Telegram/WhatsApp, Nachricht — wenn Sie das Kontaktformular ausfüllen.',
+                'privacy.section1.p2': 'Wir <strong>erheben keine</strong> personenbezogenen Daten ohne Ihre Zustimmung und verlangen keine Registrierung zur Nutzung des Rechners.',
+                'privacy.section2.title': '2. Wie wir Ihre Daten verwenden',
+                'privacy.section2.p1': 'Die erhobenen Daten werden verwendet für:',
+                'privacy.section2.li1': 'Gewährleistung der Funktion des Rechners und Anzeige der Berechnungsergebnisse.',
+                'privacy.section2.li2': 'Verbesserung der Funktionalität und Benutzerfreundlichkeit der Website.',
+                'privacy.section2.li3': 'Beantwortung Ihrer über das Kontaktformular gesendeten Anfragen.',
+                'privacy.section2.li4': 'Erhebung anonymer Nutzungsstatistiken (Anzahl der Besuche, beliebte Materialien).',
+                'privacy.section2.p2': 'Wir geben Ihre Daten nicht an Dritte weiter, außer in gesetzlich vorgeschriebenen Fällen.',
+                'privacy.section3.title': '3. Cookies',
+                'privacy.section3.p1': 'Unsere Website verwendet Cookies für:',
+                'privacy.section3.li1': 'Speicherung der ausgewählten Sprache (über localStorage).',
+                'privacy.section3.li2': 'Erhebung anonymer Besuchsstatistiken.',
+                'privacy.section3.p2': 'Sie können Cookies in Ihren Browsereinstellungen deaktivieren, was jedoch die Funktionalität einiger Website-Funktionen beeinträchtigen kann.',
+                'privacy.section4.title': '4. Datenschutz',
+                'privacy.section4.p1': 'Wir ergreifen angemessene Maßnahmen zum Schutz Ihrer Daten vor unbefugtem Zugriff, Änderung oder Vernichtung. Alle über das Kontaktformular übermittelten Daten werden durch das HTTPS-Protokoll geschützt.',
+                'privacy.section5.title': '5. Drittanbieterdienste',
+                'privacy.section5.p1': 'Auf unserer Website können Drittanbieterdienste verwendet werden:',
+                'privacy.section5.li1': '<strong>Formspree</strong> — zur Verarbeitung von Kontaktformularen. Die Daten werden an die Server von Formspree gemäß deren <a href="https://formspree.io/legal/privacy-policy/" target="_blank">Datenschutzerklärung</a> übermittelt.',
+                'privacy.section5.li2': '<strong>YouTube</strong> — zum Einbetten von Videos. YouTube kann Daten gemäß der <a href="https://policies.google.com/privacy" target="_blank">Datenschutzerklärung von Google</a> erheben.',
+                'privacy.section6.title': '6. Ihre Rechte',
+                'privacy.section6.p1': 'Sie haben das Recht:',
+                'privacy.section6.li1': 'Informationen darüber anzufordern, welche Daten wir speichern.',
+                'privacy.section6.li2': 'Die Löschung Ihrer personenbezogenen Daten zu verlangen.',
+                'privacy.section6.li3': 'Die Einwilligung zur Datenverarbeitung zu widerrufen.',
+                'privacy.section6.p2': 'Um diese Rechte auszuüben, kontaktieren Sie uns bitte über die unten angegebenen Kontaktdaten.',
+                'privacy.section7.title': '7. Änderungen der Datenschutzerklärung',
+                'privacy.section7.p1': 'Wir behalten uns das Recht vor, die Datenschutzerklärung zu aktualisieren. Die aktuelle Version ist immer auf dieser Seite verfügbar.',
+                'privacy.section8.title': '8. Kontakt',
+                'privacy.final': '<p>Durch die Nutzung unserer Website und unseres Rechners bestätigen Sie Ihr Einverständnis mit dieser Datenschutzerklärung.</p>'
+            }
+        };
+
+        // Сохранение и восстановление языка
+        const savedLang = localStorage.getItem('selectedLang') || 'ru';
+        
+        // Устанавливаем активную кнопку
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            if (btn.dataset.lang === savedLang) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        
+        // Функция применения языка
+        function applyLanguage(lang) {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.dataset.i18n;
+                if (translations[lang] && translations[lang][key]) {
+                    if (key === 'privacy.intro' || key === 'privacy.final' || key.includes('li')) {
+                        el.innerHTML = translations[lang][key];
+                    } else {
+                        el.textContent = translations[lang][key];
+                    }
+                }
+            });
+        }
+        
+        // Применяем сохранённый язык
+        applyLanguage(savedLang);
+        
+        // Переключение языка
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const lang = this.dataset.lang;
+                
+                // Сохраняем в localStorage
+                localStorage.setItem('selectedLang', lang);
+                
+                // Обновляем активную кнопку
+                document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Применяем язык
+                applyLanguage(lang);
+            });
+        });
+    </script>
+</body>
+</html>
